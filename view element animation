@@ -1,0 +1,49 @@
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+<script>
+jQuery(function($){
+  function isInViewport(el) {
+    let elementTop = $(el).offset().top;
+    let elementBottom = elementTop + $(el).outerHeight();
+
+    let viewportTop = $(window).scrollTop();
+    let viewportBottom = viewportTop + $(window).height();
+
+    return elementBottom > viewportTop && elementTop < viewportBottom;
+  }
+
+  $(".animate__animated").each(function () {
+    let $el = $(this);
+
+    // Flag to check first-time view
+    let viewed = false;
+
+    var animval = $el.attr('data-animation');
+    $(window).on("scroll resize load", function () {
+      if (isInViewport($el)) {
+        if (!viewed) {
+        //   alert("Element viewed first time:", $el);
+          $el.addClass("in-view"); // add your animation trigger here
+          viewed = true;
+          
+        //   alert($el.attr('data-animation'));
+          $el.addClass("animate__"+animval); // add your animation trigger here
+        }
+      } 
+          else { //for repeating the animation 
+        viewed = false; // reset if you want it to trigger again next time
+        $el.removeClass("animate__"+animval); // add your animation trigger here
+      }
+    });
+  });
+});
+</script>
+<div class="animate__animated" data-animation="bounceIn" >
+  Bounce In (stable)
+</div>
+<div class="animate__animated" data-animation="fadeInUp" >
+  Fade In Up (stable)
+</div>
+  <!--animation classes https://animate.style/#javascript-->
